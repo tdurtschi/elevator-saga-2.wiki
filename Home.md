@@ -1,7 +1,193 @@
-Welcome to the elevator-saga-2 wiki!
+# Elevator Saga 2
 
-see 
+## About the game
 
-## AI UX Mockups
-![ChatGPT Image May 21, 2025, 02_27_38 PM](https://github.com/user-attachments/assets/edeb30ea-dc97-4b9e-afd5-ae3813691286)
-![ChatGPT Image May 21, 2025, 02_27_33 PM](https://github.com/user-attachments/assets/377d4b69-4abc-4de0-99d2-c06dbd4679a2)
+This is a game of programming!
+
+Your task is to program the movement of elevators, by writing a program in [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide).
+
+The goal is to transport people in an efficient manner. Depending on how well you do it, you can progress through the ever more difficult challenges. Only the very best programs will be able to complete all the challenges.
+
+## How to play
+
+Enter your code in the input window below the game view, and press the **Apply** button to start the challenge.
+
+You can increase or decrease the speed of time by pressing the + and - buttons.
+
+If your program contains an error, you can use the developer tools in your web browser to try and debug it. If you want to start over with the code, press the **Reset** button. This will revert the code to a working but simplistic implementation.
+
+If you have a favorite text editor, such as [Sublime Text](http://www.sublimetext.com/), feel free to edit the code there and paste it into the game editor.
+
+Your code is automatically saved in your local storage, so it won't disappear if you accidentally close the browser.
+
+## Basics
+
+Your code must declare an object containing at least two functions called `init` and `update`. Like this:
+
+```js
+/** @type {Solution} */
+({
+    init: function(elevators, floors) {
+        // Do stuff with the elevators and floors, which are both arrays of objects
+    },
+    update: function(dt, elevators, floors) {
+        // Do more stuff with the elevators and floors
+        // dt is the number of game seconds that passed since the last time update was called
+    }
+})
+```
+
+These functions will then be called by the game during the challenge. `init` will be called when the challenge starts, and `update` repeatedly during the challenge.
+
+Normally you will put most of your code in the `init` function, to set up event listeners and logic.
+
+## Code examples
+
+### How to control an elevator
+
+```js
+elevator.goToFloor(1);
+```
+
+Tell the elevator to move to floor 1 after completing other tasks, if any. Note that this will have no effect if the elevator is already queued to go to that floor.
+
+```js
+if (elevator.currentFloor() > 2) { ... }
+```
+
+`currentFloor` gets the floor number that the elevator currently is on. Note that this is a rounded number and does not necessarily mean the elevator is in a stopped state.
+
+### Listening for events
+
+It is possible to listen for events, like when stopping at a floor, or when a button has been pressed.
+
+```js
+elevator.on("idle", function() { elevator.goToFloor(0); });
+```
+
+Listen for the `idle` event issued by the elevator, when the task queue has been emptied and the elevator is doing nothing. In this example we tell it to move to floor 0.
+
+```js
+elevator.on("floor_button_pressed", function(floorNum) { ... } );
+```
+
+Listen for the `floor_button_pressed` event, issued when a passenger pressed a button inside the elevator. This indicates that the passenger wants to go to that floor.
+
+```js
+floor.on("up_button_pressed", function() { ... } );
+```
+
+Listen for the `up_button_pressed` event, issued when a passenger pressed the up button on the floor they are waiting on.
+
+## API documentation
+
+### Elevator object
+
+- `goToFloor(floorNumber[, immediately])` — Queue the elevator to go to specified floor number. If you specify true as second argument, the elevator will go to that floor directly, and then go to any other queued floors.
+
+```js
+elevator.goToFloor(3); // Do it after anything else
+elevator.goToFloor(2, true); // Do it before anything else
+```
+
+- `stop()` — Clear the destination queue and stop the elevator if it is moving. Note that you normally don't need to stop elevators - it is intended for advanced solutions with in-transit rescheduling logic. Also, note that the elevator will probably not stop at a floor, so passengers will not get out.
+
+- `currentFloor()` — Gets the floor number that the elevator currently is on.
+
+- `goingUpIndicator()` / `goingDownIndicator()` — Get or set the indicators which affect passenger behavior when stopping at floors.
+
+```js
+if(elevator.goingUpIndicator()) {
+    elevator.goingDownIndicator(false);
+}
+```
+
+- `maxPassengerCount()` — Gets the maximum number of passengers for the elevator.
+
+```js
+if(elevator.maxPassengerCount() > 5) {
+    // Use this elevator for something special, because it's big
+}
+```
+
+- `loadFactor()` —  0 means empty, 1 means full. Varies with passenger weights, which vary - not an exact measure. | 
+
+- `destinationDirection()` — Gets the direction the elevator is currently going to move toward. Can be "up", "down" or "stopped".
+
+- `destinationQueue` — The current destination queue, meaning the floor numbers the elevator is scheduled to go to. Can be modified and emptied if desired. Note that you need to call checkDestinationQueue() for the change to take effect immediately. | 
+
+```js
+elevator.destinationQueue = [];
+elevator.checkDestinationQueue();
+```
+
+- `checkDestinationQueue()` — Checks the destination queue for any new destinations to go to. Note that you only need to call this if you modify the destination queue explicitly. | 
+
+- `getPressedFloors()` — Returns an array of currently pressed floor numbers inside the elevator.
+
+```js
+if(elevator.getPressedFloors().length > 0) {
+    // Maybe go to some chosen floor first?
+}
+```
+
+#### Elevator events
+
+- `idle` — Triggered when the elevator has completed all tasks.
+
+```js
+elevator.on("idle", function() { ... });
+```
+
+- `floor_button_pressed` — When a passenger presses a destination floor button inside the elevator.
+
+```js
+elevator.on("floor_button_pressed", function(floorNum) {
+    // Maybe tell the elevator to go to that floor?
+})
+```
+
+- `passing_floor` — Triggered slightly before the elevator will pass a floor. Useful to decide whether to stop. Direction is `"up"` or `"down"`.
+
+```js
+elevator.on("passing_floor", function(floorNum, direction) { ... });
+```
+
+- `stopped_at_floor` — Triggered when the elevator has arrived at a floor.
+
+```js
+elevator.on("stopped_at_floor", function(floorNum) {
+    // Maybe decide where to go next?
+})
+```
+
+### Floor object
+
+- `floorNum()` — Gets the floor number of the floor object.
+
+```js
+if(floor.floorNum() > 3) { ... }
+```
+
+#### Floor events
+
+- `up_button_pressed` — Triggered when someone presses the up button at a floor.
+
+```js
+floor.on("up_button_pressed", function() {
+    // Maybe tell an elevator to go to this floor?
+})
+```
+
+- `down_button_pressed` — Triggered when someone presses the down button at a floor.
+
+```js
+floor.on("down_button_pressed", function() {
+    // Maybe tell an elevator to go to this floor?
+})
+```
+
+
+## Misc
+
+[[AI Mockups]]
