@@ -6,15 +6,7 @@ Prompt mode is a great way to experiment with various prompts to try and get the
 
 ## Prerequisites
 
-- OpenAI-compatible chat completion API
-
-Unfortunately, Elevator Saga 2 does not include the LLM. One way to solve this dependency is to run the app on your local machine along with [LocalAI](https://localai.io/). 
-
-If you run LocalAI, these environment variables may be useful depending on your setup:
-```sh
-LOCALAI_CORS=true 
-LOCALAI_CORS_ALLOW_ORIGINS="*"
-```
+Elevator Saga requires an WebLLM-compatible system for AI functionality. This means the AI model runs locally in the player's browser. Depending on your machine specs, it may take a while to complete requests.
 
 ## AI Setup
 
@@ -24,11 +16,12 @@ When the player first clicks the "Generate Code" button, a prompt will appear fo
 
 When you submit a plain text prompt, Elevator Saga will send your prompt along with a markdown file containing API docs and other instructions to the AI model. Then, it will replace the code in the editor with the results from the model.
 
-_note: Elevator Saga uses the same seed for every AI request. This should ensure that you get the same code result if you generate twice from the exact same prompt._
+## Instructions (Advanced)
+
+The AI model is supplied a "system prompt", in other words, instructions on how to turn your prompt into a valid javascript program. Players do not need to edit this, but it can be edited via the "AI Instructions" tab.
 
 ## The generated code is bad!
 
-- Try rephrasing or rewording your prompt. 
-- Use specific language from the API docs. 
-
-- Try another model. I recommend `huggingfacetb_smollm3-3b` as a small model which is very fast on my 24GB Mac Mini M4 and was able to produce valid programs.
+- Try rephrasing or rewording your prompt.
+- Use specific language from the API docs.
+- Try another model.
