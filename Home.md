@@ -10,9 +10,9 @@ The goal is to transport people in an efficient manner. Depending on how well yo
 
 ## How to play
 
-Enter your code in the input window below the game view, and press the **Apply** button to start the challenge. 
+Enter your code* in the input window below the game view, and press the **Apply** button to start the challenge. 
 
-Alternatively, you can supply an AI prompt to generate the program using [[AI mode]].
+__*Alternatively, you can supply an AI prompt to generate the program using [[AI mode]].__
 
 You can increase or decrease the speed of time by pressing the + and - buttons.
 
