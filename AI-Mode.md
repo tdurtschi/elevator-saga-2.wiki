@@ -10,6 +10,8 @@ Elevator Saga requires an WebLLM-compatible system for AI functionality. This me
 
 ## AI Setup
 
+To enable AI features, click "Enable AI" in the top right of the screen. The page will reload and you should see new tabs for system instructions and your prompt, as well as "settings" and "generate" buttons.
+
 When the player first clicks the "Generate Code" button, a prompt will appear for API settings. This can also be accessed via the "AI Settings" button in the UI.
 
 ## How it works
