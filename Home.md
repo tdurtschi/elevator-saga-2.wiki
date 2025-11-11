@@ -1,7 +1,5 @@
 # Elevator Saga 2
 
-## About the game
-
 This is a game of programming!
 
 Your task is to program the movement of elevators, by writing a program in [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide).
